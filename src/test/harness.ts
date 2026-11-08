@@ -1,3 +1,5 @@
+import { randomBytes } from 'node:crypto'
+import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import { eq } from 'drizzle-orm'
 import { app } from '../app.js'
@@ -6,9 +8,11 @@ import { accounts, funds, fiscalPeriods, permissions, roles, userPermissionOverr
 import { seedBaseData } from '../db/seed-base.js'
 import { PERMISSIONS } from '../modules/identity/rbac.js'
 
-// A bcrypt hash of "Passw0rd!2026" at the cost of 4, so creating test users stays fast.
-export const TEST_PASSWORD = 'Passw0rd!2026'
-const TEST_PASSWORD_HASH = '$2b$04$wfebhNkc72zvMpZq5Xeoge88Cq0gwavotfISFJDQedxu2uBRaUvlW'
+// Every test user signs in with this. Set TEST_PASSWORD to pin it (to sign in
+// by hand while debugging, say); otherwise each run makes up a fresh one.
+// Hashed at bcrypt cost 4, so creating test users stays fast.
+export const TEST_PASSWORD = process.env.TEST_PASSWORD || `Test-${randomBytes(12).toString('base64url')}1!`
+const TEST_PASSWORD_HASH = bcrypt.hashSync(TEST_PASSWORD, 4)
 
 export interface Actor {
   id: number
