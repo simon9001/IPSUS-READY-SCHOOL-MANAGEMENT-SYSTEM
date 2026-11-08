@@ -26,10 +26,10 @@ export default defineConfig({
       // A ratchet, not a target: set just under the current numbers so CI
       // fails if coverage drops. Raise these whenever a module gains tests.
       thresholds: {
-        statements: 85,
-        branches: 68,
-        functions: 80,
-        lines: 87,
+        statements: 88,
+        branches: 72,
+        functions: 83,
+        lines: 90,
       },
     },
   },
