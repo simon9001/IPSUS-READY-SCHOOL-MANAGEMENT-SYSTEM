@@ -1,0 +1,13 @@
+{
+  "name": "School API",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "forwardPorts": [4100],
+  "postCreateCommand": "npm install -g pnpm@12.15.0 && pnpm install --frozen-lockfile && pnpm run setup",
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode", "vitest.explorer"]
+    }
+  }
+}

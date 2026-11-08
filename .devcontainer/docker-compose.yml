@@ -1,0 +1,26 @@
+# The workspace container plus the same Postgres as the root docker-compose.yml.
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/typescript-node:24
+    command: sleep infinity
+    volumes:
+      - ../..:/workspaces:cached
+    environment:
+      # Inside the container Postgres is the `db` service, not 127.0.0.1. This
+      # wins over .env because dotenv never overrides a variable already set.
+      DATABASE_URL: postgres://accounts:accounts_dev_password@db:5432/school_accounts
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: accounts
+      POSTGRES_PASSWORD: accounts_dev_password
+      POSTGRES_DB: school_accounts
+    volumes:
+      - devcontainer_db_data:/var/lib/postgresql/data
+
+volumes:
+  devcontainer_db_data:

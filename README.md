@@ -16,6 +16,22 @@ Full documentation — architecture, database schema, module-by-module design no
   - **Docker Desktop** (for local Postgres), or
   - A **Supabase** account (free tier is fine) with a project already created
 
+## Quick start
+
+With Docker Desktop running:
+
+```bash
+pnpm install
+pnpm run setup   # not `pnpm setup`, which is a pnpm built-in
+pnpm dev
+```
+
+`setup` creates `.env` with a generated `JWT_SECRET`, starts Postgres with `docker compose`, applies the migrations and seeds the base data. It's safe to rerun and never overwrites a value already in `.env`. If `DATABASE_URL` already points at a Postgres that answers, Docker isn't needed.
+
+Or open the repository in VS Code's **Dev Containers** (or GitHub Codespaces): [.devcontainer/](.devcontainer/) brings up Node 24 and Postgres and runs the same setup.
+
+The steps below do the same thing by hand, and cover Supabase.
+
 ## 1. Install dependencies
 
 ```bash

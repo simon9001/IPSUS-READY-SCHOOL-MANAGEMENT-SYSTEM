@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+- `pnpm run setup`: one command from a fresh clone to a migrated, seeded local database.
+- A devcontainer with Node 24 and Postgres.
+
+### Changed
+- The test password is no longer hardcoded. Each run makes one up, or it comes from `TEST_PASSWORD`.
+
 ## [0.2.0] - 2026-11-03
 
 Behaviour changes to check against your frontend are marked **(changes behaviour)**.
